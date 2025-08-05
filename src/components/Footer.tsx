@@ -14,20 +14,21 @@ import {
 
 interface FooterProps {
   onScrollToTop: () => void;
+  onScrollToSection: (sectionId: string) => void;
 }
 
-const Footer = ({ onScrollToTop }: FooterProps) => {
+const Footer = ({ onScrollToTop, onScrollToSection }: FooterProps) => {
   const currentYear = new Date().getFullYear();
 
   const footerSections = [
     {
       title: "Quick Links",
       links: [
-        { name: "Home", href: "#home" },
-        { name: "About", href: "#about" },
-        { name: "Education", href: "#education" },
-        { name: "Projects", href: "#projects" },
-        { name: "Contact", href: "#contact" }
+        { name: "Home", href: "home" },
+        { name: "About", href: "about" },
+        { name: "Education", href: "education" },
+        { name: "Projects", href: "projects" },
+        { name: "Contact", href: "contact" }
       ]
     }
   ];
@@ -64,13 +65,6 @@ const Footer = ({ onScrollToTop }: FooterProps) => {
       label: "Email"
     }
   ];
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <footer className="bg-primary text-white relative overflow-hidden">
@@ -123,7 +117,7 @@ const Footer = ({ onScrollToTop }: FooterProps) => {
                   {section.links.map((link, linkIndex) => (
                     <li key={linkIndex}>
                       <button
-                        onClick={() => scrollToSection(link.href)}
+                        onClick={() => onScrollToSection(link.href)}
                         className="text-white/70 hover:text-white transition-smooth text-left ml-4"
                       >
                         {link.name}

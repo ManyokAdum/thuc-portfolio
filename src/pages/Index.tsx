@@ -70,7 +70,7 @@ const Index = () => {
         <ContactSection />
       </div>
       
-      <Footer onScrollToTop={scrollToTop} />
+      <Footer onScrollToTop={scrollToTop} onScrollToSection={scrollToSection} />
       <ScrollToTop onScrollToTop={scrollToTop} />
     </div>
   );
